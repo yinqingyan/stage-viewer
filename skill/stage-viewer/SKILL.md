@@ -95,7 +95,7 @@ python3 scripts/build_html.py 模型.fbx --title "晚会名称" -c 配置.json -
 | `lifts` | 升降屏，**用户提出才加**，见「升降屏」 |
 | `fixtures` | 灯具，见「灯光与桌椅」 |
 | `props` | 桌椅凳替身，见「灯光与桌椅」 |
-| `aim` | 统一光束方向：`{ "floorBelow": 3 }` 表示灯口离地 3 米以下的朝正上方，其余朝观众席水平打出 |
+| `aim` | 统一光束方向：`{ "floorBelow": 3 }` 表示灯口离地 3 米以下的朝正上方，其余水平打出：舞台上的朝观众席，观众区的（第一排往舞台 1 米以外；没认出座位时按舞台前区）朝舞台 |
 | `lightGroups` | 按灯光组名单独设置，`"*"` 对所有组生效：`glowOnly` 只亮灯不出光束；`beamSwitch` 给这组一个「光束」开关（默认关） |
 | `materialOverrides` | 材质模式下改颜色，按构件名 `mesh` 或材质名 `material`（正则）匹配：`{ "mesh": "^Truss", "color": "#d9d9d4" }`；舞台亮面：`{ "material": "^StageFloor$", "color": "#3a3a42", "glow": "#1c1c22", "reflect": 0.5 }`（glow 让它在暗场里也和地面分得开，reflect 是反光强度） |
 | `labels` | 在构件顶面写字：`{ "mesh": "^Area_VIP$", "text": "贵宾区", "color": "#d8d8d8" }` |

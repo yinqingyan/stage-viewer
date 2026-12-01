@@ -197,7 +197,10 @@ function onLoad(root) {
   CFG.labels.forEach(addLabel);
   CFG.textures.forEach(replaceTexture);
   CFG.surfaces.forEach(s => applySurface(s));
-  const aim = CFG.aim && { floorBelow: CFG.aim.floorBelow ?? 3, forward: audienceDir() };
+  // 观众区的分界：有观众席就是第一排往舞台 1 米，没有就用舞台前区（stageFront）
+  const front = stageFront(), rows = audienceSeats().map(s => s.v).filter(v => v > 0);
+  if (rows.length) front.addScaledVector(audienceDir(), Math.min(...rows) - 1);
+  const aim = CFG.aim && { floorBelow: CFG.aim.floorBelow ?? 3, forward: audienceDir(), front };
   lights = buildLights(scene, model, CFG.fixtures, meshes, aim, CFG.lightGroups);
   setupLights(lights);
   setupSpeakers(CFG.speakers);

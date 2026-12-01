@@ -61,8 +61,8 @@ addWords({
     'Every repeated light, chair and speaker in the model is listed below with its role filled in as far as possible. Glance at the guesses, pick a role for anything not recognised; if unsure leave it as “Leave as is” and it is shown exactly as modelled. If your model is not a stage, there is nothing to pick here.',
   '选了用途会怎样？': 'What does a role do?',
   '已认出': 'Recognised', '自己选用途': 'You pick the role', '不处理': 'Leave as is',
-  '：这种东西会换成简单形状（灯口发光、光束、简单桌椅），文件小很多。灯口放在灯具中心、用默认大小，光束方向自动定（地上的灯朝上，天上的灯朝观众席），位置是近似的。':
-    ': it is replaced by a simple shape (glowing lens, beam, simple furniture), which makes the file much smaller. The lens sits at the fixture centre with a default size, and the beam is aimed automatically (floor lights point up, overhead lights face the audience), so the position is approximate.',
+  '：这种东西会换成简单形状（灯口发光、光束、简单桌椅），文件小很多。灯口放在灯具中心、用默认大小，光束方向自动定（地上的灯朝上，舞台上空的灯朝观众席，观众席上空的灯朝舞台），位置是近似的。':
+    ': it is replaced by a simple shape (glowing lens, beam, simple furniture), which makes the file much smaller. The lens sits at the fixture centre with a default size, and the beam is aimed automatically (floor lights point up, lights above the stage face the audience, lights above the audience face the stage), so the position is approximate.',
   '：不是灯具桌椅、或者拿不准的选这个。按模型原样显示，但不发光、没有灯光开关，文件也大一些。': ': for anything that is not a light or furniture, or when unsure. It is shown as modelled, but does not glow, has no light switch, and keeps the file larger.',
   '想让你常用的灯被自动认出？': 'Want your usual fixtures recognised automatically? ',
   '把一台灯的模型发给撒库拉（联系方式在页面最下面），我们加进库里。': 'Send one fixture model to us (contact at the bottom of the page) and we will add it to the library.',
@@ -382,7 +382,7 @@ $('go').onclick = async () => {
     if (fx && chosen.length) {
       const c = makeConfig(chosen, graph, LIB);
       Object.assign(config, { fixtures: c.fixtures, props: c.props, speakers: c.speakers });
-      // 地上的灯朝上、天上的灯朝观众席；默认只亮灯口，每组灯有自己的光束开关（默认关），不然光柱会罩住整个舞台
+      // 地上的灯朝上、舞台上空的朝观众席、观众区的朝舞台；默认只亮灯口，每组灯有自己的光束开关（默认关），不然光柱会罩住整个舞台
       if (c.fixtures.length) Object.assign(config, { aim: { floorBelow: 3 }, lightGroups: { '*': { beamSwitch: true } } });
       notes = c.notes;
       // 音响原样保留，只精简灯具和桌椅

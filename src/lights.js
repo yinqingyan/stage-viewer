@@ -7,7 +7,8 @@ import * as THREE from 'three';
 // 灯具按所在的最外层组分组，每组一个开关。
 // 生成器认出的新型号还没分析灯口：没有 part 时用灯具节点本身，lens 默认节点原点，dir 默认 +Z，size 用下面的默认大小（米）。
 // 设计师选了具体型号时，配置里带 sizeM（灯口半径或 [宽, 高]，米）和 angle（光束角，度），覆盖默认值。
-// 配置 aim（可选）统一光束方向、不用模型里灯头的姿态：灯口离地低于 floorBelow 米的朝正上方，其余朝观众席水平打出。
+// 配置 aim（可选）统一光束方向、不用模型里灯头的姿态：灯口离地低于 floorBelow 米的朝正上方，
+// 其余水平打出：舞台上的朝观众席，观众区的（过了 aim.front 往观众方向）朝舞台。
 // 频闪只有面板发光，始终按面板自身朝向。
 // 配置 lightGroups（可选）按组名单独设置，"*" 对所有组生效：
 //   glowOnly: true    只亮灯口、不出光束
@@ -140,7 +141,10 @@ export function buildLights(scene, root, fixtures = [], obstacles = [], aim = nu
       const m = part.matrixWorld;
       const pos = new THREE.Vector3(...(f.lens || [0, 0, 0])).applyMatrix4(m);
       let dir = new THREE.Vector3(...(f.dir || [0, 0, 1])).transformDirection(m);
-      if (aim && f.type !== 'strobe') dir = pos.y < aim.floorBelow ? new THREE.Vector3(0, 1, 0) : aim.forward.clone();
+      if (aim && f.type !== 'strobe') {
+        const audienceSide = aim.front && pos.clone().sub(aim.front).dot(aim.forward) > 0;
+        dir = pos.y < aim.floorBelow ? new THREE.Vector3(0, 1, 0) : audienceSide ? aim.forward.clone().negate() : aim.forward.clone();
+      }
       const quat = new THREE.Quaternion(), scale = new THREE.Vector3();
       m.decompose(new THREE.Vector3(), quat, scale);
       const top = topOf(node);

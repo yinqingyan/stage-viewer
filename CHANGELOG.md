@@ -2,6 +2,10 @@
 
 生成器网页：https://yinqingyan.github.io/stage-viewer/ 。用新版重新生成一次，查看器就有新功能。
 
+## 2026-11-30
+
+- **修正灯光方向**：自动定方向时，挂在观众席上空、观众席后面的灯以前也朝观众席打（背对舞台），现在改为朝舞台打。舞台上的灯照旧朝观众席，地上的灯照旧朝上。
+
 ## 2026-11-26
 
 - **观众视角**：底部「观众视角」切到平面图，点一个座位就坐过去看：坐姿眼高、面朝屏幕，上方显示离屏幕多少米。「最左」「最右」「最后一排」一键坐到视角最偏、最远的位置，方便检查最差的座位。模型里认不出座位时，点地面也能以坐着的高度看。
@@ -14,6 +18,10 @@
 # Changelog
 
 Generator page: https://yinqingyan.github.io/stage-viewer/ . Generate your file again with the new version to get the new viewer features.
+
+## 2026-11-30
+
+- **Light direction fix**: with automatic aiming, lights hung above or behind the audience used to point away from the stage. They now point at the stage. Lights above the stage still face the audience, and floor lights still point up.
 
 ## 2026-11-26
 
